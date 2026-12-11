@@ -1,0 +1,233 @@
+/* Squadcall call UI: dark, minimal, Discord-inspired.
+ * Palette: bg #1e1f22, surface #2b2d31, raised #35373c, text #f2f3f5,
+ * dim #949ba4, accent #5865f2, speaking #23a55a, danger #da373c. */
+
+window.sc-panel,
+window.sc-overlay {
+  background: none;
+  background-color: transparent;
+  box-shadow: none;
+  color: #f2f3f5;
+}
+
+.sc-root {
+  background-color: #1e1f22;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px;
+}
+
+/* ---------- header ---------- */
+.sc-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #f2f3f5;
+}
+.sc-sub {
+  font-size: 12px;
+  color: #949ba4;
+}
+.sc-empty {
+  color: #949ba4;
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+/* ---------- buttons ---------- */
+button.sc-join {
+  background-image: none;
+  background-color: #23a55a;
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  min-height: 40px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background-color 120ms ease-out;
+}
+button.sc-join:hover { background-color: #2dbb68; }
+button.sc-join:active { background-color: #1f8f4e; }
+
+button.sc-ctl,
+button.sc-icon {
+  background-image: none;
+  background-color: #2b2d31;
+  color: #dbdee1;
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+button.sc-icon {
+  min-width: 28px;
+  min-height: 28px;
+  background-color: transparent;
+  color: #949ba4;
+}
+button.sc-ctl:hover { background-color: #35373c; color: #ffffff; }
+button.sc-icon:hover { background-color: #2b2d31; color: #f2f3f5; }
+
+/* An enabled feature (camera on, sharing, overlay on). */
+button.sc-ctl.on,
+button.sc-icon.on {
+  background-color: #5865f2;
+  color: #ffffff;
+}
+button.sc-ctl.on:hover { background-color: #6873f4; }
+
+/* Muted / deafened: a "warning" state like Discord's red slash. */
+button.sc-ctl.off {
+  background-color: rgba(218, 55, 60, 0.18);
+  color: #f23f43;
+}
+button.sc-ctl.off:hover { background-color: rgba(218, 55, 60, 0.28); }
+
+button.sc-leave {
+  background-image: none;
+  background-color: #da373c;
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  min-width: 52px;
+  min-height: 40px;
+  padding: 0;
+  transition: background-color 120ms ease-out;
+}
+button.sc-leave:hover { background-color: #e5484d; }
+
+.sc-bar {
+  background-color: #111214;
+  border-radius: 999px;
+  padding: 6px;
+}
+
+/* ---------- avatars ---------- */
+.sc-avatar {
+  border-radius: 999px;
+  background-color: #5865f2;
+  color: #ffffff;
+  font-weight: 700;
+  /* Speaking ring: an inner gap in the background color, then green.
+   * Both layers always exist so GTK can interpolate between them. */
+  box-shadow: 0 0 0 0 rgba(30, 31, 34, 0), 0 0 0 0 rgba(35, 165, 90, 0);
+  transition: box-shadow 150ms ease-out;
+}
+.sc-avatar.speaking {
+  box-shadow: 0 0 0 2px #1e1f22, 0 0 0 4px #23a55a;
+}
+.sc-overlay-row .sc-avatar.speaking {
+  box-shadow: 0 0 0 2px rgba(17, 18, 20, 0.85), 0 0 0 4px #23a55a;
+}
+.sc-avatar.s32 label { font-size: 13px; }
+.sc-avatar.s40 label { font-size: 15px; }
+.sc-avatar.s48 label { font-size: 18px; }
+
+.sc-avatar.c0 { background-color: #5865f2; }
+.sc-avatar.c1 { background-color: #3ba55c; }
+.sc-avatar.c2 { background-color: #faa61a; }
+.sc-avatar.c3 { background-color: #ed4245; }
+.sc-avatar.c4 { background-color: #eb459e; }
+.sc-avatar.c5 { background-color: #747f8d; }
+.sc-avatar.c6 { background-color: #1abc9c; }
+.sc-avatar.c7 { background-color: #9b59b6; }
+.sc-avatar.img { background-color: #2b2d31; }
+
+/* ---------- participant cards ---------- */
+.sc-card {
+  border-radius: 10px;
+  padding: 6px 8px;
+  transition: background-color 120ms ease-out;
+}
+.sc-card:hover { background-color: #2b2d31; }
+.sc-card.has-video:hover { background-color: #35373c; }
+.sc-card.selected { background-color: rgba(88, 101, 242, 0.18); }
+.sc-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #dbdee1;
+}
+.sc-card.speaking-card .sc-name { color: #ffffff; }
+.sc-you {
+  font-size: 11px;
+  color: #949ba4;
+}
+.sc-flag { color: #949ba4; }
+.sc-flag.red { color: #f23f43; }
+.sc-flag.live { color: #5865f2; }
+
+/* ---------- video ---------- */
+.sc-stage {
+  background-color: #000000;
+  border-radius: 10px;
+}
+.sc-tile {
+  background-color: #111214;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: border-color 120ms ease-out;
+}
+.sc-tile:hover { border-color: #5865f2; }
+.sc-tile.self { border-color: rgba(255, 255, 255, 0.08); }
+.sc-tag {
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  margin: 4px;
+  border-radius: 6px;
+}
+.sc-stage .sc-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  margin: 6px;
+}
+
+/* ---------- audio picker ---------- */
+popover.sc-pop > contents {
+  background-color: #111214;
+  border-radius: 10px;
+  padding: 6px;
+}
+button.sc-pop-item {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #dbdee1;
+}
+button.sc-pop-item:hover { background-color: #5865f2; color: #ffffff; }
+button.sc-pop-item.danger { color: #f23f43; }
+button.sc-pop-item.danger:hover { background-color: #da373c; color: #ffffff; }
+.sc-pop-head {
+  font-size: 11px;
+  font-weight: 700;
+  color: #949ba4;
+  padding: 4px 10px;
+}
+
+/* ---------- speaking overlay ---------- */
+.sc-overlay-row {
+  background-color: rgba(17, 18, 20, 0.85);
+  border-radius: 999px;
+  padding: 4px 12px 4px 4px;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+.sc-overlay-row.speaking { opacity: 1; }
+.sc-overlay-row .sc-name {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+scrolledwindow.sc-scroll,
+scrolledwindow.sc-scroll > viewport {
+  background: none;
+}

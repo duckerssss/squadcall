@@ -1,0 +1,53 @@
+[package]
+name = "squadcall"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+axum = { version = "0.8.9", features = ["ws"] }
+dirs = "7.0.0"
+futures-util = "0.3.34"
+ksni = "0.3.7"
+matrix-sdk = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "f4a94ad6141846f9ddaa8be5117260d1311196b9", features = ["bundled-sqlite", "experimental-widgets", "local-server", "experimental-send-custom-to-device", "unstable-msc4354", "unstable-msc4426", "unstable-msc4274"] }
+matrix-sdk-base = { git = "https://github.com/matrix-org/matrix-rust-sdk", rev = "f4a94ad6141846f9ddaa8be5117260d1311196b9" }
+notify-rust = "4.19.0"
+rand = "0.8"
+serde = "1.0.229"
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+url = "2.5.9"
+
+# Native calls (copied from Tesseract; versions pinned as Tesseract pins them).
+livekit = { version = "=0.9.7", features = ["rustls-tls-native-roots"] }
+webrtc-sys = "=0.3.51"
+async-trait = "0.1"
+base64ct = { version = "1", features = ["alloc"] }
+hkdf = "0.12"
+sha2 = "0.10"
+zeroize = "1.9"
+parking_lot = "0.12"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "stream", "http2"] }
+gtk = { version = "0.11.5", package = "gtk4", features = ["v4_14"] }
+gstreamer = "0.25.4"
+gstreamer-app = "0.25.2"
+gstreamer-video = "0.25.4"
+ashpd = { version = "0.14.3", default-features = false, features = ["tokio", "screencast"] }
+rustls = { version = "0.23", features = ["aws_lc_rs"] }
+# Floating call panel / speaking overlay as wlr-layer-shell surfaces. Needs the
+# system library gtk4-layer-shell; build with --no-default-features without it.
+gtk4-layer-shell = { version = "0.9", optional = true }
+
+[features]
+default = ["layer-shell"]
+layer-shell = ["dep:gtk4-layer-shell"]
+
+[patch.crates-io]
+# Same official ruma commit Tesseract builds against.
+ruma = { git = "https://github.com/ruma/ruma", rev = "c514595056812f45753b2ec1a823c33bafce6b7f" }
+
+[profile.release]
+strip = true
+lto = "thin"

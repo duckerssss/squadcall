@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Squadcall
+Comment=Tray app for Matrix squad calls
+Exec=squadcall
+Icon=call-start
+Terminal=false
+Categories=Network;Chat;
+X-GNOME-Autostart-enabled=true
